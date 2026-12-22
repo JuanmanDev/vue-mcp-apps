@@ -1,13 +1,10 @@
-/** Node only: read dist/cards.json (built by `npm run build:cards`), or null when it is missing. */
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+/**
+ * Load dist/cards.json (built by `npm run build:cards`) via static JSON import
+ * so bundlers and `bun build --compile --aot` embed it into the binary with zero
+ * runtime disk dependency.
+ */
+import cardsBundle from '../../dist/cards.json' with { type: 'json' }
 
 export function readCardBundle(): unknown {
-  const path = fileURLToPath(new URL('../../dist/cards.json', import.meta.url))
-  try {
-    return JSON.parse(readFileSync(path, 'utf8'))
-  } catch {
-    console.error(`[demo-cards] ${path} not found — run \`npm run build:cards\`. Tools answer with text only.`)
-    return null
-  }
+  return cardsBundle
 }

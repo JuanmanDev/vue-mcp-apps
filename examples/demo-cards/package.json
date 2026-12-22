@@ -11,8 +11,11 @@
     "./cards.json": "./dist/cards.json"
   },
   "scripts": {
+    "build": "npm run build:cards",
     "build:cards": "vite build -c vite.cards.config.ts",
     "watch:cards": "vite build -c vite.cards.config.ts --watch",
+    "build:aot:stdio": "npm run build && bun build --compile --aot src/server/stdio.ts --outfile bin/demo-cards-stdio",
+    "build:aot:http": "npm run build && bun build --compile --aot src/server/http.ts --outfile bin/demo-cards-http",
     "server:http": "tsx --conditions=vue-mcp-apps:source src/server/http.ts",
     "server:stdio": "tsx --conditions=vue-mcp-apps:source src/server/stdio.ts"
   },
