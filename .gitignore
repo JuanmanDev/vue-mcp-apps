@@ -1,5 +1,7 @@
 node_modules/
 dist/
+bin/
+*.exe
 *.tsbuildinfo
 .vite/
 coverage/

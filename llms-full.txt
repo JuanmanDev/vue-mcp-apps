@@ -62,6 +62,7 @@ The demo is a static GitHub Pages site. There is **no backend**: the example MCP
 - [Quick start (5 steps)](#quick-start-5-steps)
 - [Recipes](#recipes)
 - [Integrate with your project](#integrate-with-your-project)
+- [Single-Binary Distribution with Bun AOT (`bun compile`)](#single-binary-distribution-with-bun-aot-bun-compile)
 - [The AI demo](#the-ai-demo)
 - [The playground / workbench](#the-playground--workbench)
 - [Testing your cards](#testing-your-cards)
@@ -447,6 +448,41 @@ Step-by-step in [docs/INTEGRATION.md#migrating-a-hand-rolled-card-system](docs/I
 | **VS Code ≥ 1.109** | `.vscode/mcp.json` → `"servers": { "cards": { "type": "stdio", "command": "node", "args": ["server.js"] } }` |
 | **claude.ai** | Settings → Connectors → *Add custom connector* → your public `https://…/mcp` (a tunnel works for local tests). |
 | **MCP Inspector** | `npx @modelcontextprotocol/inspector node server.js` → *Apps* tab. |
+
+## Single-Binary Distribution with Bun AOT (`bun compile`)
+
+You can compile an MCP Apps server and its Vue UI bundle into a single standalone native executable (no `node_modules`, no `dist/cards.json` on disk at runtime) using **Bun 1.5.0+ Ahead-of-Time compilation** (`bun build --compile --aot`).
+
+**1. Load `cards.json` via static JSON import.** Instead of `readFileSync('dist/cards.json')`, import the Vite-built bundle statically so Bun's bundler embeds it into the binary:
+
+```ts
+// examples/demo-cards/src/server/bundle.ts
+import cardsBundle from '../../dist/cards.json' with { type: 'json' }
+
+export function readCardBundle(): unknown {
+  return cardsBundle
+}
+```
+
+This works identically in Node 22+ / `tsx` (for development) and `bun build --compile --aot` (for standalone binaries).
+
+**2. Compile the binaries** (in `examples/demo-cards`, after `npm run build:packages`):
+
+```bash
+npm run build:aot:stdio -w demo-cards   # → examples/demo-cards/bin/demo-cards-stdio(.exe)
+npm run build:aot:http -w demo-cards    # → examples/demo-cards/bin/demo-cards-http(.exe)
+```
+
+Under the hood each script builds `dist/cards.json` and runs:
+
+```bash
+npm run build && bun build --compile --aot src/server/stdio.ts --outfile bin/demo-cards-stdio
+npm run build && bun build --compile --aot src/server/http.ts --outfile bin/demo-cards-http
+```
+
+> Note: `--compile-autoload-dotenv` defaults to `false` with `--aot`; pass `--compile-autoload-dotenv` if your server depends on reading `.env` files at startup.
+
+You can then point Claude Desktop, VS Code, or the MCP Inspector straight at the compiled `demo-cards-stdio` executable with no runtime or dependencies installed.
 
 ## The AI demo
 
