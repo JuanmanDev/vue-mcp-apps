@@ -26,7 +26,7 @@
     "zod": "^4.2.0"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.166",
+    "@iconify-json/lucide": "^1.2.169",
     "@iconify-json/simple-icons": "^1.2.107",
     "@vueuse/core": "^15.1.0"
   }
