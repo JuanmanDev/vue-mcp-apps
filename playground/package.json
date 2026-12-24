@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@mlc-ai/web-llm": "^0.2.89",
-    "@modelcontextprotocol/client": "^2.5.0",
-    "@modelcontextprotocol/ext-apps": "^2.1.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
     "@modelcontextprotocol/server": "^2.5.0",
     "@nuxt/ui": "^4.13.1",
     "@vue-mcp-apps/core": "0.1.0",
