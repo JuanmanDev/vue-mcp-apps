@@ -21,8 +21,8 @@
     "@vue-mcp-apps/view": "0.1.0",
     "demo-cards": "0.1.0",
     "tailwindcss": "^4.3.4",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
     "zod": "^4.2.0"
   },
   "devDependencies": {
