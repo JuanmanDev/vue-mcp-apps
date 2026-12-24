@@ -15,7 +15,7 @@
     "@modelcontextprotocol/client": "^2.5.0",
     "@modelcontextprotocol/ext-apps": "^2.1.0",
     "@modelcontextprotocol/server": "^2.5.0",
-    "@nuxt/ui": "^4.13.1",
+    "@nuxt/ui": "^4.13.3",
     "@vue-mcp-apps/core": "0.1.0",
     "@vue-mcp-apps/server": "0.1.0",
     "@vue-mcp-apps/view": "0.1.0",
